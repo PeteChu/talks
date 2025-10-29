@@ -1,0 +1,111 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  tech-talk-demo
+
+  Sample SAM Template for tech-talk-demo
+
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 5
+    MemorySize: 128
+
+    Tracing: Active
+    # You can add LoggingConfig parameters such as the Logformat, Log Group, and SystemLogLevel or ApplicationLogLevel. Learn more here https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html#sam-function-loggingconfig.
+    LoggingConfig:
+      LogFormat: JSON
+  Api:
+    TracingEnabled: true
+Resources:
+  TechTalkRestApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      TracingEnabled: true
+      Cors:
+        AllowMethods: "'*'"
+        AllowHeaders: "'*'"
+        AllowOrigin: "'*'"
+
+  TechTalkGoFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Metadata:
+      BuildMethod: go1.x
+    Properties:
+      CodeUri: go/
+      Handler: bootstrap
+      Runtime: provided.al2023
+      Architectures:
+        - arm64
+      Events:
+        GoApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref TechTalkRestApi
+            Path: /go
+            Method: get
+
+  TechTalkNodejsFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: nodejs/
+      Handler: app.lambdaHandler
+      Runtime: nodejs22.x
+      Architectures:
+        - arm64
+      Events:
+        NodejsApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref TechTalkRestApi
+            Path: /nodejs
+            Method: get
+
+  TechTalkRustFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Metadata:
+      BuildMethod: rust-cargolambda # More info about Cargo Lambda: https://github.com/cargo-lambda/cargo-lambda
+    Properties:
+      CodeUri: ./rust # Points to dir of Cargo.toml
+      Handler: bootstrap # Do not change, as this is the default executable name produced by Cargo Lambda
+      Runtime: provided.al2023
+      Architectures:
+        - arm64
+      Events:
+        RustApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref TechTalkRestApi
+            Path: /rust
+            Method: get
+
+  ApplicationResourceGroup:
+    Type: AWS::ResourceGroups::Group
+    Properties:
+      Name:
+        Fn::Sub: ApplicationInsights-SAM-${AWS::StackName}
+      ResourceQuery:
+        Type: CLOUDFORMATION_STACK_1_0
+  ApplicationInsightsMonitoring:
+    Type: AWS::ApplicationInsights::Application
+    Properties:
+      ResourceGroupName:
+        Ref: ApplicationResourceGroup
+      AutoConfigurationEnabled: "true"
+Outputs:
+  # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
+  # Find out more about other implicit resources you can reference within SAM
+  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+  TechTalkRestApi:
+    Description: "API Gateway endpoint URL for Prod stage"
+    Value: !Sub "https://${TechTalkRestApi}.execute-api.${AWS::Region}.amazonaws.com/prod/"
+  TechTalkNodejsFunction:
+    Description: Nodejs Lambda Function ARN
+    Value: !GetAtt TechTalkNodejsFunction.Arn
+  TechTalkGoFunction:
+    Description: Go Lambda Function ARN
+    Value: !GetAtt TechTalkGoFunction.Arn
+  TechTalkRustFunction:
+    Description: Rust Lambda Function ARN
+    Value: !GetAtt TechTalkRustFunction.Arn
