@@ -1,46 +1,94 @@
 use lambda_runtime::{run, service_fn, Error, LambdaEvent};
-
 use serde::{Deserialize, Serialize};
+use std::time::Instant;
 
-/// This is a made-up example. Requests come into the runtime as unicode
-/// strings in json format, which can map to any structure that implements `serde::Deserialize`
-/// The runtime pays no attention to the contents of the request payload.
 #[derive(Deserialize)]
-struct Request {}
-
-/// This is a made-up example of what a response structure may look like.
-/// There is no restriction on what it can be. The runtime requires responses
-/// to be serialized into json. The runtime pays no attention
-/// to the contents of the response payload.
-#[derive(Serialize)]
-struct Response {
-    statusCode: i32,
-    body: String,
+struct Request {
+    number: Option<i32>,
+    iterations: Option<i32>,
+    numbers: Option<Vec<i32>>,
 }
 
-/// This is the main body for the function.
-/// Write your code inside it.
-/// There are some code example in the following URLs:
-/// - https://github.com/awslabs/aws-lambda-rust-runtime/tree/main/examples
-/// - https://github.com/aws-samples/serverless-rust-demo/
+#[derive(Serialize)]
+struct Response {
+    results: Vec<i64>,
+    sum: i64,
+    max: i64,
+    min: i64,
+    exec_time: String,
+    exec_time_ms: i64,
+    iterations: i32,
+    numbers_input: Vec<i32>,
+}
+
+fn fibonacci(n: i32) -> i64 {
+    if n <= 1 {
+        return n as i64;
+    }
+    fibonacci(n - 1) + fibonacci(n - 2)
+}
+
 async fn function_handler(event: LambdaEvent<Request>) -> Result<Response, Error> {
-    // Prepare the response
-    let resp = Response {
-        statusCode: 200,
-        body: "Hello World!".to_string(),
+    let start_time = Instant::now();
+
+    let request = event.payload;
+    let iterations = request.iterations.unwrap_or(1);
+    let numbers = match request.numbers {
+        Some(nums) => nums,
+        None => vec![request.number.unwrap_or(25)],
     };
 
-    // Return `Response` (it will be serialized to JSON automatically by the runtime)
-    Ok(resp)
+    let mut results = Vec::new();
+
+    for _ in 0..iterations {
+        for &num in &numbers {
+            if num >= 0 && num <= 40 {
+                let result = fibonacci(num);
+                results.push(result);
+            }
+        }
+    }
+
+    let duration = start_time.elapsed();
+    let exec_time_ms = duration.as_millis() as i64;
+
+    // Calculate statistics
+    let mut sum = 0i64;
+    let mut max = 0i64;
+    let mut min = 0i64;
+
+    if !results.is_empty() {
+        min = results[0];
+        for &res in &results {
+            sum += res;
+            if res > max {
+                max = res;
+            }
+            if res < min {
+                min = res;
+            }
+        }
+    }
+
+    let response = Response {
+        results,
+        sum,
+        max,
+        min,
+        exec_time: format!("{}ms", exec_time_ms),
+        exec_time_ms,
+        iterations,
+        numbers_input: numbers,
+    };
+
+    Ok(response)
 }
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
     tracing_subscriber::fmt()
         .with_max_level(tracing::Level::INFO)
-        // disable printing the name of the module in every log line.
         .with_target(false)
-        // disabling time is handy because CloudWatch will add the ingestion time.
         .without_time()
         .init();
 
