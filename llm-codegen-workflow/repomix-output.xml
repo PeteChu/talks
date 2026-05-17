@@ -1,0 +1,877 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+generator/
+  generator_test.go
+  generator.go
+.repomixignore
+go.mod
+main_test.go
+main.go
+repomix.config.json
+slide.pptx
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="generator/generator_test.go">
+package generator
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestSecureInt(t *testing.T) {
+	t.Run("valid range", func(t *testing.T) {
+		max := 100
+		for i := 0; i < 1000; i++ {
+			val, err := SecureInt(max)
+			if err != nil {
+				t.Fatalf("SecureInt(%d) returned error: %v", max, err)
+			}
+			if val < 0 || val >= max {
+				t.Errorf("SecureInt(%d) = %d, expected value in range [0, %d)", max, val, max)
+			}
+		}
+	})
+
+	t.Run("max equals 1", func(t *testing.T) {
+		val, err := SecureInt(1)
+		if err != nil {
+			t.Fatalf("SecureInt(1) returned error: %v", err)
+		}
+		if val != 0 {
+			t.Errorf("SecureInt(1) = %d, expected 0", val)
+		}
+	})
+
+	t.Run("max equals 0", func(t *testing.T) {
+		val, err := SecureInt(0)
+		if err != nil {
+			t.Fatalf("SecureInt(0) returned error: %v", err)
+		}
+		if val != 0 {
+			t.Errorf("SecureInt(0) = %d, expected 0", val)
+		}
+	})
+
+	t.Run("negative max", func(t *testing.T) {
+		val, err := SecureInt(-5)
+		if err != nil {
+			t.Fatalf("SecureInt(-5) returned error: %v", err)
+		}
+		if val != 0 {
+			t.Errorf("SecureInt(-5) = %d, expected 0", val)
+		}
+	})
+
+	t.Run("large max", func(t *testing.T) {
+		max := 1000000
+		for i := 0; i < 100; i++ {
+			val, err := SecureInt(max)
+			if err != nil {
+				t.Fatalf("SecureInt(%d) returned error: %v", max, err)
+			}
+			if val < 0 || val >= max {
+				t.Errorf("SecureInt(%d) = %d, expected value in range [0, %d)", max, val, max)
+			}
+		}
+	})
+}
+
+func TestShuffle(t *testing.T) {
+	t.Run("empty slice", func(t *testing.T) {
+		slice := []rune{}
+		err := Shuffle(slice)
+		if err != nil {
+			t.Fatalf("Shuffle([]) returned error: %v", err)
+		}
+	})
+
+	t.Run("single element", func(t *testing.T) {
+		slice := []rune{'a'}
+		err := Shuffle(slice)
+		if err != nil {
+			t.Fatalf("Shuffle([a]) returned error: %v", err)
+		}
+		if slice[0] != 'a' {
+			t.Errorf("Shuffle modified single element slice")
+		}
+	})
+
+	t.Run("multiple elements change order", func(t *testing.T) {
+		original := []rune{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'}
+		changed := false
+
+		for i := 0; i < 50; i++ {
+			slice := make([]rune, len(original))
+			copy(slice, original)
+
+			err := Shuffle(slice)
+			if err != nil {
+				t.Fatalf("Shuffle iteration %d returned error: %v", i, err)
+			}
+
+			for j, v := range slice {
+				if v != original[j] {
+					changed = true
+					break
+				}
+			}
+			if changed {
+				break
+			}
+		}
+
+		if !changed {
+			t.Error("Shuffle did not change the order of elements after 50 iterations")
+		}
+	})
+
+	t.Run("preserves elements", func(t *testing.T) {
+		original := []rune{'a', 'b', 'c', 'd', 'e'}
+		slice := make([]rune, len(original))
+		copy(slice, original)
+
+		err := Shuffle(slice)
+		if err != nil {
+			t.Fatalf("Shuffle returned error: %v", err)
+		}
+
+		if len(slice) != len(original) {
+			t.Errorf("Shuffle changed slice length: got %d, want %d", len(slice), len(original))
+		}
+
+		originalCount := make(map[rune]int)
+		shuffledCount := make(map[rune]int)
+		for _, v := range original {
+			originalCount[v]++
+		}
+		for _, v := range slice {
+			shuffledCount[v]++
+		}
+
+		for k, v := range originalCount {
+			if shuffledCount[k] != v {
+				t.Errorf("Element %q count mismatch: got %d, want %d", k, shuffledCount[k], v)
+			}
+		}
+	})
+}
+
+func TestGeneratePassword_LengthValidation(t *testing.T) {
+	t.Run("length 5 returns error", func(t *testing.T) {
+		opts := Options{
+			Length:           5,
+			IncludeLowercase: true,
+		}
+		_, err := GeneratePassword(opts)
+		if err == nil {
+			t.Error("GeneratePassword with length 5 should return error")
+		}
+	})
+
+	t.Run("length 6 is valid", func(t *testing.T) {
+		opts := Options{
+			Length:           6,
+			IncludeLowercase: true,
+		}
+		password, err := GeneratePassword(opts)
+		if err != nil {
+			t.Errorf("GeneratePassword with length 6 returned error: %v", err)
+		}
+		if len(password) != 6 {
+			t.Errorf("Expected password length 6, got %d", len(password))
+		}
+	})
+
+	t.Run("length 64 is valid", func(t *testing.T) {
+		opts := Options{
+			Length:           64,
+			IncludeLowercase: true,
+		}
+		password, err := GeneratePassword(opts)
+		if err != nil {
+			t.Errorf("GeneratePassword with length 64 returned error: %v", err)
+		}
+		if len(password) != 64 {
+			t.Errorf("Expected password length 64, got %d", len(password))
+		}
+	})
+
+	t.Run("length 65 returns error", func(t *testing.T) {
+		opts := Options{
+			Length:           65,
+			IncludeLowercase: true,
+		}
+		_, err := GeneratePassword(opts)
+		if err == nil {
+			t.Error("GeneratePassword with length 65 should return error")
+		}
+	})
+}
+
+func TestGeneratePassword_NoCharacterTypes(t *testing.T) {
+	opts := Options{
+		Length:           10,
+		IncludeLowercase: false,
+		IncludeUppercase: false,
+		IncludeNumbers:   false,
+		IncludeSymbols:   false,
+	}
+	_, err := GeneratePassword(opts)
+	if err == nil {
+		t.Error("GeneratePassword with no character types selected should return error")
+	}
+}
+
+func TestGeneratePassword_GuaranteeRule(t *testing.T) {
+	t.Run("all types selected", func(t *testing.T) {
+		opts := Options{
+			Length:           12,
+			IncludeLowercase: true,
+			IncludeUppercase: true,
+			IncludeNumbers:   true,
+			IncludeSymbols:   true,
+		}
+		password, err := GeneratePassword(opts)
+		if err != nil {
+			t.Fatalf("GeneratePassword returned error: %v", err)
+		}
+		if len(password) != 12 {
+			t.Errorf("Expected password length 12, got %d", len(password))
+		}
+	})
+
+	t.Run("only lowercase", func(t *testing.T) {
+		opts := Options{
+			Length:           10,
+			IncludeLowercase: true,
+		}
+		password, err := GeneratePassword(opts)
+		if err != nil {
+			t.Fatalf("GeneratePassword returned error: %v", err)
+		}
+		if len(password) != 10 {
+			t.Errorf("Expected password length 10, got %d", len(password))
+		}
+	})
+}
+
+func TestCharacterGuarantee(t *testing.T) {
+	opts := Options{
+		Length:           12,
+		IncludeLowercase: true,
+		IncludeUppercase: true,
+		IncludeNumbers:   true,
+		IncludeSymbols:   false,
+	}
+
+	const uppercaseSet = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+	const numberSet = "23456789"
+
+	for i := 0; i < 1000; i++ {
+		password, err := GeneratePassword(opts)
+		if err != nil {
+			t.Fatalf("GeneratePassword iteration %d returned error: %v", i, err)
+		}
+
+		if !strings.ContainsAny(password, uppercaseSet) {
+			t.Errorf("Password %d (%q) does not contain any uppercase letter", i, password)
+		}
+		if !strings.ContainsAny(password, numberSet) {
+			t.Errorf("Password %d (%q) does not contain any number", i, password)
+		}
+	}
+}
+
+func TestAmbiguityExclusion(t *testing.T) {
+	opts := Options{
+		Length:           16,
+		IncludeLowercase: true,
+		IncludeUppercase: true,
+		IncludeNumbers:   true,
+		IncludeSymbols:   true,
+	}
+
+	// Characters that should NEVER appear
+	ambiguous := "l1I0O"
+
+	for i := 0; i < 1000; i++ {
+		password, err := GeneratePassword(opts)
+		if err != nil {
+			t.Fatalf("GeneratePassword iteration %d returned error: %v", i, err)
+		}
+
+		for _, char := range ambiguous {
+			if strings.ContainsRune(password, char) {
+				t.Errorf("Password %d (%q) contains ambiguous character %q", i, password, char)
+			}
+		}
+	}
+}
+
+func TestLength(t *testing.T) {
+	testCases := []int{6, 16, 64}
+
+	for _, length := range testCases {
+		t.Run(fmt.Sprintf("length_%d", length), func(t *testing.T) {
+			opts := Options{
+				Length:           length,
+				IncludeLowercase: true,
+				IncludeUppercase: true,
+				IncludeNumbers:   true,
+				IncludeSymbols:   true,
+			}
+
+			password, err := GeneratePassword(opts)
+			if err != nil {
+				t.Fatalf("GeneratePassword returned error: %v", err)
+			}
+
+			if len(password) != length {
+				t.Errorf("Expected password length %d, got %d", length, len(password))
+			}
+		})
+	}
+}
+</file>
+
+<file path="generator/generator.go">
+package generator
+
+import (
+	"crypto/rand"
+	"errors"
+	"math/big"
+)
+
+// Character pools with visually ambiguous characters excluded.
+const (
+	lowercase = "abcdefghijkmnopqrstuvwxyz"
+	uppercase = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+	numbers   = "23456789"
+	symbols   = "!@#$%^&*_-"
+)
+
+// Options configures password generation parameters.
+type Options struct {
+	Length           int
+	IncludeUppercase bool
+	IncludeLowercase bool
+	IncludeNumbers   bool
+	IncludeSymbols   bool
+}
+
+// SecureInt returns a cryptographically secure random integer in the range [0, max).
+// It uses crypto/rand.Int which is safe for security-sensitive operations.
+func SecureInt(max int) (int, error) {
+	if max <= 0 {
+		return 0, nil
+	}
+
+	n, err := rand.Int(rand.Reader, big.NewInt(int64(max)))
+	if err != nil {
+		return 0, err
+	}
+
+	return int(n.Int64()), nil
+}
+
+// Shuffle shuffles a slice of runes in-place using the Fisher-Yates algorithm.
+// It uses SecureInt for cryptographically secure random index selection.
+func Shuffle(slice []rune) error {
+	n := len(slice)
+	if n <= 1 {
+		return nil
+	}
+
+	for i := n - 1; i > 0; i-- {
+		j, err := SecureInt(i + 1)
+		if err != nil {
+			return err
+		}
+		slice[i], slice[j] = slice[j], slice[i]
+	}
+
+	return nil
+}
+
+// GeneratePassword generates a password based on the provided options.
+// It validates that the length is between 6 and 64 inclusive.
+// For each enabled character type, it guarantees at least one character from that pool.
+func GeneratePassword(opts Options) (string, error) {
+	// Validate length bounds
+	if opts.Length < 6 || opts.Length > 64 {
+		return "", errors.New("password length must be between 6 and 64 inclusive")
+	}
+
+	password := make([]rune, 0, opts.Length)
+	var masterPool string
+
+	// Guarantee rule: select exactly one character from each enabled pool
+	if opts.IncludeLowercase {
+		idx, err := SecureInt(len(lowercase))
+		if err != nil {
+			return "", err
+		}
+		password = append(password, rune(lowercase[idx]))
+		masterPool += lowercase
+	}
+
+	if opts.IncludeUppercase {
+		idx, err := SecureInt(len(uppercase))
+		if err != nil {
+			return "", err
+		}
+		password = append(password, rune(uppercase[idx]))
+		masterPool += uppercase
+	}
+
+	if opts.IncludeNumbers {
+		idx, err := SecureInt(len(numbers))
+		if err != nil {
+			return "", err
+		}
+		password = append(password, rune(numbers[idx]))
+		masterPool += numbers
+	}
+
+	if opts.IncludeSymbols {
+		idx, err := SecureInt(len(symbols))
+		if err != nil {
+			return "", err
+		}
+		password = append(password, rune(symbols[idx]))
+		masterPool += symbols
+	}
+
+	// Check if at least one character type was selected
+	if masterPool == "" {
+		return "", errors.New("at least one character type must be selected")
+	}
+
+	// Fill remaining length with random characters from masterPool
+	remaining := opts.Length - len(password)
+	for i := 0; i < remaining; i++ {
+		idx, err := SecureInt(len(masterPool))
+		if err != nil {
+			return "", err
+		}
+		password = append(password, rune(masterPool[idx]))
+	}
+
+	// Shuffle to ensure guaranteed characters aren't always at the beginning
+	if err := Shuffle(password); err != nil {
+		return "", err
+	}
+
+	return string(password), nil
+}
+</file>
+
+<file path=".repomixignore">
+# Add patterns to ignore here, one per line
+# Example:
+# *.log
+# tmp/
+threads/
+*.md
+</file>
+
+<file path="go.mod">
+module llm-codegen-workflow
+
+go 1.25.0
+</file>
+
+<file path="main_test.go">
+package main
+
+import (
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+
+	"llm-codegen-workflow/generator"
+)
+
+var binaryPath string
+
+func TestMain(m *testing.M) {
+	// Build the binary before running tests
+	tmpDir, err := os.MkdirTemp("", "password-generator-test-*")
+	if err != nil {
+		panic("failed to create temp directory: " + err.Error())
+	}
+	defer os.RemoveAll(tmpDir)
+
+	binaryPath = tmpDir + "/password-generator"
+	cmd := exec.Command("go", "build", "-o", binaryPath, ".")
+	cmd.Dir = "."
+	if out, err := cmd.CombinedOutput(); err != nil {
+		panic("failed to build binary: " + err.Error() + "\n" + string(out))
+	}
+
+	// Run tests
+	code := m.Run()
+	os.Exit(code)
+}
+
+func TestParseFlags_NoFlags(t *testing.T) {
+	opts := parseFlags([]string{})
+
+	if opts.Length != 16 {
+		t.Errorf("expected Length=16, got %d", opts.Length)
+	}
+
+	// Default behavior: all character types should be enabled
+	if !opts.IncludeUppercase {
+		t.Error("expected IncludeUppercase=true (default)")
+	}
+	if !opts.IncludeLowercase {
+		t.Error("expected IncludeLowercase=true (default)")
+	}
+	if !opts.IncludeNumbers {
+		t.Error("expected IncludeNumbers=true (default)")
+	}
+	if !opts.IncludeSymbols {
+		t.Error("expected IncludeSymbols=true (default)")
+	}
+}
+
+func TestParseFlags_OnlyUppercase(t *testing.T) {
+	opts := parseFlags([]string{"-u"})
+
+	if opts.Length != 16 {
+		t.Errorf("expected Length=16, got %d", opts.Length)
+	}
+
+	if !opts.IncludeUppercase {
+		t.Error("expected IncludeUppercase=true")
+	}
+	if opts.IncludeLowercase {
+		t.Error("expected IncludeLowercase=false")
+	}
+	if opts.IncludeNumbers {
+		t.Error("expected IncludeNumbers=false")
+	}
+	if opts.IncludeSymbols {
+		t.Error("expected IncludeSymbols=false")
+	}
+}
+
+func TestParseFlags_LongForm(t *testing.T) {
+	opts := parseFlags([]string{"--uppercase"})
+
+	if !opts.IncludeUppercase {
+		t.Error("expected IncludeUppercase=true")
+	}
+	if opts.IncludeLowercase {
+		t.Error("expected IncludeLowercase=false")
+	}
+	if opts.IncludeNumbers {
+		t.Error("expected IncludeNumbers=false")
+	}
+	if opts.IncludeSymbols {
+		t.Error("expected IncludeSymbols=false")
+	}
+}
+
+func TestParseFlags_CustomLength(t *testing.T) {
+	opts := parseFlags([]string{"-L", "24"})
+
+	if opts.Length != 24 {
+		t.Errorf("expected Length=24, got %d", opts.Length)
+	}
+}
+
+func TestParseFlags_CustomLengthLongForm(t *testing.T) {
+	opts := parseFlags([]string{"--length", "32"})
+
+	if opts.Length != 32 {
+		t.Errorf("expected Length=32, got %d", opts.Length)
+	}
+}
+
+func TestParseFlags_MultipleFlags(t *testing.T) {
+	opts := parseFlags([]string{"-u", "-n", "-s"})
+
+	if !opts.IncludeUppercase {
+		t.Error("expected IncludeUppercase=true")
+	}
+	if opts.IncludeLowercase {
+		t.Error("expected IncludeLowercase=false")
+	}
+	if !opts.IncludeNumbers {
+		t.Error("expected IncludeNumbers=true")
+	}
+	if !opts.IncludeSymbols {
+		t.Error("expected IncludeSymbols=true")
+	}
+}
+
+func TestParseFlags_AllFlags(t *testing.T) {
+	opts := parseFlags([]string{"-u", "-l", "-n", "-s"})
+
+	if !opts.IncludeUppercase {
+		t.Error("expected IncludeUppercase=true")
+	}
+	if !opts.IncludeLowercase {
+		t.Error("expected IncludeLowercase=true")
+	}
+	if !opts.IncludeNumbers {
+		t.Error("expected IncludeNumbers=true")
+	}
+	if !opts.IncludeSymbols {
+		t.Error("expected IncludeSymbols=true")
+	}
+}
+
+func TestParseFlags_ReturnsGeneratorOptions(t *testing.T) {
+	// Verify the return type is generator.Options
+	var _ generator.Options = parseFlags([]string{})
+}
+
+// Integration tests using os/exec
+
+func TestCLIArgs_Default(t *testing.T) {
+	cmd := exec.Command(binaryPath)
+	output, err := cmd.CombinedOutput()
+
+	if err != nil {
+		t.Fatalf("expected exit code 0, got error: %v\noutput: %s", err, output)
+	}
+
+	// Assert stdout length is 17 (16 chars + newline)
+	if len(output) != 17 {
+		t.Errorf("expected output length 17, got %d: %q", len(output), output)
+	}
+}
+
+func TestCLIArgs_Length(t *testing.T) {
+	cmd := exec.Command(binaryPath, "-L", "20")
+	output, err := cmd.CombinedOutput()
+
+	if err != nil {
+		t.Fatalf("expected exit code 0, got error: %v\noutput: %s", err, output)
+	}
+
+	// Assert stdout length is 21 (20 chars + newline)
+	if len(output) != 21 {
+		t.Errorf("expected output length 21, got %d: %q", len(output), output)
+	}
+}
+
+func TestCLIArgs_OutOfBounds(t *testing.T) {
+	tests := []struct {
+		name   string
+		args   []string
+		length int
+	}{
+		{"TooShort", []string{"-L", "4"}, 4},
+		{"TooLong", []string{"-L", "100"}, 100},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			cmd := exec.Command(binaryPath, tt.args...)
+			output, err := cmd.CombinedOutput()
+
+			if err == nil {
+				t.Fatalf("expected exit code 1, got 0\noutput: %s", output)
+			}
+
+			// Assert stderr contains an error message (non-empty output)
+			if len(output) == 0 {
+				t.Errorf("expected stderr to contain error message, got empty output")
+			}
+		})
+	}
+}
+
+func TestCLIArgs_Flags(t *testing.T) {
+	cmd := exec.Command(binaryPath, "-u", "-s", "-L", "10")
+	output, err := cmd.CombinedOutput()
+
+	if err != nil {
+		t.Fatalf("expected exit code 0, got error: %v\noutput: %s", err, output)
+	}
+
+	// Assert stdout length is 11 (10 chars + newline)
+	if len(output) != 11 {
+		t.Errorf("expected output length 11, got %d: %q", len(output), output)
+	}
+
+	// Assert that only uppercase and symbols are present (excluding newline)
+	password := strings.TrimSuffix(string(output), "\n")
+	for _, ch := range password {
+		isUppercase := ch >= 'A' && ch <= 'Z'
+		isSymbol := strings.ContainsRune("!@#$%^&*_-", ch)
+		if !isUppercase && !isSymbol {
+			t.Errorf("unexpected character %q in password: %s", ch, password)
+		}
+	}
+}
+</file>
+
+<file path="main.go">
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+
+	"llm-codegen-workflow/generator"
+)
+
+// parseFlags parses command-line flags and returns generator.Options.
+// It handles both short and long flags mapped to the same variables.
+// If no character type flags are provided, all types are enabled by default.
+func parseFlags(args []string) generator.Options {
+	var (
+		length    int
+		uppercase bool
+		lowercase bool
+		numbers   bool
+		symbols   bool
+	)
+
+	fs := flag.NewFlagSet("password-generator", flag.ContinueOnError)
+	fs.IntVar(&length, "length", 16, "password length")
+	fs.IntVar(&length, "L", 16, "password length (shorthand)")
+	fs.BoolVar(&uppercase, "uppercase", false, "include uppercase letters")
+	fs.BoolVar(&uppercase, "u", false, "include uppercase letters (shorthand)")
+	fs.BoolVar(&lowercase, "lowercase", false, "include lowercase letters")
+	fs.BoolVar(&lowercase, "l", false, "include lowercase letters (shorthand)")
+	fs.BoolVar(&numbers, "numbers", false, "include numbers")
+	fs.BoolVar(&numbers, "n", false, "include numbers (shorthand)")
+	fs.BoolVar(&symbols, "symbols", false, "include symbols")
+	fs.BoolVar(&symbols, "s", false, "include symbols (shorthand)")
+
+	// Parse the provided arguments
+	_ = fs.Parse(args)
+
+	opts := generator.Options{
+		Length:           length,
+		IncludeUppercase: uppercase,
+		IncludeLowercase: lowercase,
+		IncludeNumbers:   numbers,
+		IncludeSymbols:   symbols,
+	}
+
+	// Default behavior: if no character type is selected, enable all
+	if !opts.IncludeUppercase && !opts.IncludeLowercase && !opts.IncludeNumbers && !opts.IncludeSymbols {
+		opts.IncludeUppercase = true
+		opts.IncludeLowercase = true
+		opts.IncludeNumbers = true
+		opts.IncludeSymbols = true
+	}
+
+	return opts
+}
+
+func main() {
+	opts := parseFlags(os.Args[1:])
+
+	password, err := generator.GeneratePassword(opts)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+
+	fmt.Println(password)
+}
+</file>
+
+<file path="repomix.config.json">
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "input": {
+    "maxFileSize": 52428800
+  },
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "parsableStyle": false,
+    "fileSummary": true,
+    "directoryStructure": true,
+    "files": true,
+    "removeComments": false,
+    "removeEmptyLines": false,
+    "compress": false,
+    "topFilesLength": 5,
+    "showLineNumbers": false,
+    "truncateBase64": false,
+    "copyToClipboard": false,
+    "includeFullDirectoryStructure": false,
+    "tokenCountTree": false,
+    "git": {
+      "sortByChanges": true,
+      "sortByChangesMaxCommits": 100,
+      "includeDiffs": false,
+      "includeLogs": false,
+      "includeLogsCount": 50
+    }
+  },
+  "include": [],
+  "ignore": {
+    "useGitignore": true,
+    "useDotIgnore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": []
+  },
+  "security": {
+    "enableSecurityCheck": true
+  },
+  "tokenCount": {
+    "encoding": "o200k_base"
+  }
+}
+</file>
+
+</files>
