@@ -254,13 +254,13 @@ transition: fade-out
 
 <div class="font-mono text-sm mt-6">
 <div v-click class="text-primary" v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">main</div>
-<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">├── "Build auth module"</div>
-<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ ├── ✓ Created login.ts</div>
-<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ └── "Add OAuth" ← you are here</div>
-<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ └── ✗ Tests failing</div>
-<div v-click class="text-amber" v-motion :initial="{ scale: 0.8, opacity: 0 }" :enter="{ scale: 1, opacity: 1 }">│ └── <span v-mark="{ at: 6, color: 'orange', type: 'circle' }">[fork]</span> try different approach</div>
-<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ ├── Fork A: "Fix with mocks" ✓</div>
-<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ └── Fork B: "Fix with test DB" ✓</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">└── Ask Pi: "Make Settings page responsive"</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">&nbsp;&nbsp;&nbsp;&nbsp;├── ✓ Read current component</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">&nbsp;&nbsp;&nbsp;&nbsp;└── ✓ Changed CSS grid <span class="text-primary">← fork point</span></div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Attempt 1: "rewrite layout"</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── ✗ Broke desktop view</div>
+<div v-click class="text-amber" v-motion :initial="{ scale: 0.8, opacity: 0 }" :enter="{ scale: 1, opacity: 1 }">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span v-mark="{ at: 7, color: 'orange', type: 'circle' }">[fork]</span> Attempt 2: "small CSS fix" ← you are here</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── ✓ Works on mobile + desktop</div>
 </div>
 
 <div v-click class="mt-6 text-center italic opacity-70" v-motion :initial="{ y: 20, opacity: 0 }" :enter="{ y: 0, opacity: 1 }">
@@ -269,7 +269,7 @@ transition: fade-out
 
 <!--
 Presenter notes:
-"Every Pi conversation is a **tree**, not a line. When the agent goes down a path that doesn't work, you don't have to start over. You can fork from any point, try a different approach, and keep both branches."
+"Every Pi conversation is a **tree**, not a line. In this example, you reach a known-good point, try a big rewrite, and it breaks desktop view. Instead of starting over, you fork from the good point and try a smaller fix."
 
 "Think of it like git for your conversation. You can label branches, summarize old ones, and navigate freely."
 
