@@ -1,662 +1,683 @@
 ---
-# try also 'default' to start simple
 theme: seriph
-# random image from a curated Unsplash collection by Anthony
-# like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cover.sli.dev
-# some information about your slides (markdown enabled)
-title: Welcome to Slidev
+title: "Pi Your Coding Agent"
 info: |
-  ## Slidev Starter Template
-  Presentation slides for developers.
-
-  Learn more at [Sli.dev](https://sli.dev)
-# apply UnoCSS classes to the current slide
+  A smaller core makes a more powerful agent
 class: text-center
-# https://sli.dev/features/drawing
+transition: slide-left
 drawings:
   persist: false
-# slide transition: https://sli.dev/guide/animations.html#slide-transitions
-transition: slide-left
-# enable Comark Syntax: https://comark.dev/syntax/markdown
+duration: 20min
 comark: true
-# duration of the presentation
-duration: 35min
 ---
 
-# Welcome to Slidev
+# Pi Your Coding Agent
 
-Presentation slides for developers
-
-<div @click="$slidev.nav.next" class="mt-12 py-1" hover:bg="white op-10">
-  Press Space for next page <carbon:arrow-right />
+<div class="text-xl opacity-70 mt-4">
+A smaller core makes a more powerful agent
 </div>
 
-<div class="abs-br m-6 text-xl">
-  <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
-    <carbon:edit />
-  </button>
-  <a href="https://github.com/slidevjs/slidev" target="_blank" class="slidev-icon-btn">
-    <carbon:logo-github />
-  </a>
+<div class="mt-12 text-sm opacity-50">
+Press Space to begin
 </div>
 
 <!--
-The last comment block of each slide will be treated as slide notes. It will be visible and editable in Presenter Mode along with the slide. [Read more in the docs](https://sli.dev/guide/syntax.html#notes)
+Presenter notes:
+Start with silence. Let the title slide sit for a moment before beginning.
+
+Then set the frame:
+"Most agents get powerful by adding more. Pi takes the opposite bet: make the core small, then let you shape everything around it."
 -->
 
 ---
-transition: fade-out
----
 
-# What is Slidev?
-
-Slidev is a slides maker and presenter designed for developers, consist of the following features
-
-- 📝 **Text-based** - focus on the content with Markdown, and then style them later
-- 🎨 **Themable** - themes can be shared and re-used as npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embed Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export to PDF, PPTX, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - virtually anything that's possible on a webpage is possible in Slidev
-<br>
-<br>
-
-Read more about [Why Slidev?](https://sli.dev/guide/why)
-
-<!--
-You can have `style` tag in markdown to override the style for the current page.
-Learn more: https://sli.dev/features/slide-scope-style
--->
-
-<style>
-h1 {
-  background-color: #2B90B6;
-  background-image: linear-gradient(45deg, #4EC5D4 10%, #146b8c 20%);
-  background-size: 100%;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-text-fill-color: transparent;
-}
-</style>
-
-<!--
-Here is another comment.
--->
-
----
-transition: slide-up
-level: 2
----
-
-# Navigation
-
-Hover on the bottom-left corner to see the navigation's controls panel, [learn more](https://sli.dev/guide/ui#navigation-bar)
-
-## Keyboard Shortcuts
-
-|                                                     |                             |
-| --------------------------------------------------- | --------------------------- |
-| <kbd>right</kbd> / <kbd>space</kbd>                 | next animation or slide     |
-| <kbd>left</kbd>  / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd>                                       | previous slide              |
-| <kbd>down</kbd>                                     | next slide                  |
-
-<!-- https://sli.dev/guide/animations.html#click-animation -->
-<img
-  v-click
-  class="absolute -bottom-9 -left-7 w-80 opacity-50"
-  src="https://sli.dev/assets/arrow-bottom-left.svg"
-  alt=""
-/>
-<p v-after class="absolute bottom-23 left-45 opacity-30 transform -rotate-10">Here!</p>
-
----
-layout: two-cols
-layoutClass: gap-16
----
-
-# Table of contents
-
-You can use the `Toc` component to generate a table of contents for your slides:
-
-```html
-<Toc minDepth="1" maxDepth="1" />
+```yaml
+layout: center
+class: text-center
+transition: fade
+background: black
 ```
 
-The title will be inferred from your slide content, or you can override it with `title` and `level` in your frontmatter.
+<div class="font-mono text-3xl text-green-400">
+<div v-click v-motion :initial="{ x: -30, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" class="py-2">read</div>
+<div v-click v-motion :initial="{ x: -30, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" class="py-2">bash</div>
+<div v-click v-motion :initial="{ x: -30, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" class="py-2">edit</div>
+<div v-click v-motion :initial="{ x: -30, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" class="py-2">write</div>
+</div>
+
+<!--
+Presenter notes:
+"This is the core surface area of Pi."
+(pause — let the audience stare)
+"Four primitives: read a file, run a command, edit code, write a file. Not everything Pi can ever do — just the tiny center it starts from."
+
+"Before I argue that this is enough, let's compare it with the shape most coding agents start from."
+-->
+
+---
+
+```yaml
+layout: two-cols
+transition: slide-left
+```
+
+# How Much Would You Use in Your Workflow?
+
+<div class="font-mono text-green-400 mt-8">
+<div class="text-lg font-bold mb-4">Pi</div>
+<div class="text-sm opacity-70">read</div>
+<div class="text-sm opacity-70">bash</div>
+<div class="text-sm opacity-70">edit</div>
+<div class="text-sm opacity-70">write</div>
+</div>
 
 ::right::
 
-<Toc text-sm minDepth="1" maxDepth="2" />
+<div class="mt-8">
+<div class="text-lg font-bold mb-4">Typical Agent</div>
 
----
-layout: image-right
-image: https://cover.sli.dev
----
+- MCP servers
+- Sub-agent orchestration
+- Permission popups
+- Sandboxed runtimes
+- Built-in search
+- Built-in browser
+- Built-in context manager
+- 20 more built-in tools...
 
-# Code
-
-Use code snippets and get the highlighting directly, and even types hover!
-
-```ts [filename-example.ts] {all|4|6|6-7|9|all} twoslash
-// TwoSlash enables TypeScript hover information
-// and errors in markdown code blocks
-// More at https://shiki.style/packages/twoslash
-import { computed, ref } from 'vue'
-
-const count = ref(0)
-const doubled = computed(() => count.value * 2)
-
-doubled.value = 2
-```
-
-<arrow v-click="[4, 5]" x1="350" y1="310" x2="195" y2="342" color="#953" width="2" arrowSize="1" />
-
-<!-- This allow you to embed external code blocks -->
-<<< @/snippets/external.ts#snippet
-
-<!-- Footer -->
-
-[Learn more](https://sli.dev/features/line-highlighting)
-
-<!-- Inline style -->
-<style>
-.footnotes-sep {
-  @apply mt-5 opacity-10;
-}
-.footnotes {
-  @apply text-sm opacity-75;
-}
-.footnote-backref {
-  display: none;
-}
-</style>
+</div>
 
 <!--
-Notes can also sync with clicks
+Presenter notes:
+"If you use coding agents today, this probably looks familiar: MCP servers, sub-agent orchestration, permission popups, sandboxed runtimes, built-in search, built-in browser…"
 
-[click] This will be highlighted after the first click
+"None of these are bad features. The question is: how much default surface area do you want to carry before the agent even understands your workflow?"
 
-[click] Highlighted with `count = ref(0)`
-
-[click:3] Last click (skip two clicks)
+"Pi flips that default: start with four primitives, then add only the pieces your workflow earns."
 -->
 
 ---
-level: 2
+
+```yaml
+layout: center
+transition: fade-out
+```
+
+<div class="text-center">
+<div class="font-mono text-lg text-green-400 mb-8">read · bash · edit · write</div>
+
+<div v-click v-motion :initial="{ y: -120, opacity: 0 }" :enter="{ y: 0, opacity: 1, transition: { delay: 200 } }" class="absolute top-16 text-xl font-bold">
+Skills
+</div>
+
+<div v-click v-motion :initial="{ x: 120, opacity: 0 }" :enter="{ x: 0, opacity: 1, transition: { delay: 200 } }" class="absolute right-16 text-xl font-bold">
+Extensions
+</div>
+
+<div v-click v-motion :initial="{ y: 120, opacity: 0 }" :enter="{ y: 0, opacity: 1, transition: { delay: 200 } }" class="absolute bottom-16 text-xl font-bold">
+Packages
+</div>
+
+<div v-click v-motion :initial="{ x: -120, opacity: 0 }" :enter="{ x: 0, opacity: 1, transition: { delay: 200 } }" class="absolute left-16 text-xl font-bold">
+30+ Providers
+</div>
+
+<div v-click v-motion :initial="{ scale: 0.5, opacity: 0 }" :enter="{ scale: 1, opacity: 1 }" class="absolute bottom-5 text-sm italic opacity-70">
+"A smaller core makes a more powerful agent"
+</div>
+</div>
+
+<!--
+Presenter notes:
+"Starting small does not mean staying small. It means the center is intentionally small."
+
+"The green core is stable. Around it are opt-in layers: Skills teach repeatable workflows, Extensions add behavior and tools, Packages share a setup, and providers or the SDK let Pi run where you need it."
+
+"These labels are a preview. First, let's ground the idea in what every coding agent is actually doing under the hood."
+-->
+
 ---
 
-# Shiki Magic Move
+```yaml
+layout: default
+transition: slide-up
+```
 
-Powered by [shiki-magic-move](https://shiki-magic-move.netlify.app/), Slidev supports animations across multiple code snippets.
+# The Agent Loop
 
-Add multiple code blocks and wrap them with <code>````md magic-move</code> (four backticks) to enable the magic move. For example:
+<div class="text-center mt-8 text-lg">
+<div>🧑 You type a prompt</div>
+<v-click>
+  <div class="text-2xl py-1">↓</div>
+  <div>🧠 LLM reasons about what to do</div>
+</v-click>
+<v-click>
+  <div class="text-2xl py-1">↓</div>
+  <div>🔧 Agent calls tools</div>
+</v-click>
+<v-click>
+  <div class="text-2xl py-1">↓</div>
+  <div>🧠 LLM sees results, reasons again</div>
+</v-click>
+<v-click>
+  <div class="text-2xl py-1">↓</div>
+  <div class="font-bold text-primary">🔄 repeats until done</div>
+</v-click>
+</div>
+
+<!--
+Presenter notes:
+"A coding agent is an LLM connected to tools in a loop. You describe what you want, the model figures out which tools to call, sees the results, and keeps going until the job is done."
+
+"The key insight: **the model decides which tools to use and when**. You're not pressing buttons — you're having a conversation."
+
+"So the product question becomes: what is the smallest, clearest action surface we can give the model without boxing you in?"
+-->
+
+---
+
+```yaml
+layout: statement
+transition: fade-out
+class: text-center
+```
+
+# There are many agent harnesses,<br />but this one is <span v-motion :initial="{ scale: 1 }" :enter="{ scale: 1.15, transition: { duration: 400 } }" class="text-primary font-extrabold">yours</span>
+
+<p class="mt-8 text-xl opacity-70">
+Pi adapts to your workflows — not the other way around.
+</p>
+
+<!--
+Presenter notes:
+"That's where Pi's philosophy matters: start minimal, then let you build up."
+
+"Other agents can be customizable too, but they usually begin with a thick default workflow. Pi begins with four tools and asks: _'What else do you want?'_"
+
+"Now let's zoom into that core before we add the optional layers back."
+-->
+
+---
+
+```yaml
+layout: default
+transition: slide-left
+```
+
+# 4 Tools, Infinite Possibilities
+
+<div class="grid grid-cols-2 gap-6 w-full max-w-2xl mx-auto mt-8">
+<div class="p-6 rounded-lg border bg-gray-800/50">
+<div class="font-mono text-primary text-xl mb-2">read</div>
+<div class="text-sm opacity-70">Read any file — text, images, code</div>
+</div>
+
+<div class="p-6 rounded-lg border bg-gray-800/50">
+<div class="font-mono text-primary text-xl mb-2">bash</div>
+<div class="text-sm opacity-70">Execute any shell command</div>
+</div>
+
+<div class="p-6 rounded-lg border bg-gray-800/50">
+<div class="font-mono text-primary text-xl mb-2">edit</div>
+<div class="text-sm opacity-70">Make precise edits to existing files</div>
+</div>
+
+<div class="p-6 rounded-lg border bg-gray-800/50">
+<div class="font-mono text-primary text-xl mb-2">write</div>
+<div class="text-sm opacity-70">Create or overwrite files</div>
+</div>
+</div>
+
+<div class="mt-8 text-center text-sm italic opacity-60">
+"bash alone gives you git, npm, docker, curl, python… anything you can type in a terminal"
+</div>
+
+<!--
+Presenter notes:
+"These four tools are composable primitives. Between reading files, running commands, editing precisely, and creating new files, Pi can operate on real projects without a giant built-in toolbox."
+
+"`bash` alone gives access to every CLI tool on your system: git, npm, docker, curl, python… anything you can type in a terminal, Pi can run."
+
+"The point isn't that Pi should never have more tools. The point is that it doesn't need a huge default toolbox to be useful. When you do need more, you add it intentionally."
+
+"Once actions are simple, the differentiator becomes context and recoverability. That's where the session tree comes in."
+-->
+
+---
+
+```yaml
+layout: default
+transition: fade-out
+```
+
+# The Session Tree
+
+<div class="font-mono text-sm mt-6">
+<div v-click class="text-primary" v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">main</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">├── "Build auth module"</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ ├── ✓ Created login.ts</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ └── "Add OAuth" ← you are here</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ └── ✗ Tests failing</div>
+<div v-click class="text-amber" v-motion :initial="{ scale: 0.8, opacity: 0 }" :enter="{ scale: 1, opacity: 1 }">│ └── <span v-mark="{ at: 6, color: 'orange', type: 'circle' }">[fork]</span> try different approach</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ ├── Fork A: "Fix with mocks" ✓</div>
+<div v-click v-motion :initial="{ x: -20, opacity: 0 }" :enter="{ x: 0, opacity: 1 }">│ └── Fork B: "Fix with test DB" ✓</div>
+</div>
+
+<div v-click class="mt-6 text-center italic opacity-70" v-motion :initial="{ y: 20, opacity: 0 }" :enter="{ y: 0, opacity: 1 }">
+"Like git for your conversation"
+</div>
+
+<!--
+Presenter notes:
+"Every Pi conversation is a **tree**, not a line. When the agent goes down a path that doesn't work, you don't have to start over. You can fork from any point, try a different approach, and keep both branches."
+
+"Think of it like git for your conversation. You can label branches, summarize old ones, and navigate freely."
+
+"That gives you recoverable context. Next, let's make context reusable across conversations — that's what Skills are for."
+-->
+
+---
+
+```yaml
+layout: two-cols
+transition: slide-left
+```
+
+# Skills — Teach Pi Reusable Workflows
+
+<h3 class="mb-4">📁 my-skill/</h3>
+
+- 📄 SKILL.md ← instructions for the agent
+- 📁 scripts/
+- 📁 templates/
+
+<div class="mt-6 p-3 rounded bg-primary/10 text-sm">
+Skills implement the <strong>Agent Skills standard</strong> (agentskills.io)<br />
+Write once, use everywhere
+</div>
+
+::right::
+
+```yaml {1-4|5-7|all}
+---
+name: my-skill
+description: What this skill does
+---
+# Instructions for the agent
+## Setup
+## Usage
+```
+
+<!--
+Presenter notes:
+"We just talked about context inside one conversation. A **skill** is context you can carry across conversations."
+
+"A skill is a folder with a `SKILL.md` file. The frontmatter gives Pi a name and description; the body gives it instructions. When a task matches the description, Pi loads the skill and follows it."
+
+"Skills can include scripts, templates, and reference docs. They use progressive disclosure: only the name and description sit in the system prompt, and the full instructions load only when needed."
+
+"Instructions scale surprisingly far. But sometimes you don't just want to teach Pi what to do — you want to change what Pi can do. That's Extensions."
+-->
+
+---
+
+```yaml
+layout: default
+transition: slide-left
+```
+
+# Extensions — Add Your Own Tools & Behavior
 
 ````md magic-move {lines: true}
-```ts {*|2|*}
-// step 1
-const author = reactive({
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-})
-```
-
-```ts {*|1-2|3-4|3-4,8}
-// step 2
-export default {
-  data() {
-    return {
-      author: {
-        name: 'John Doe',
-        books: [
-          'Vue 2 - Advanced Guide',
-          'Vue 3 - Basic Guide',
-          'Vue 4 - The Mystery'
-        ]
-      }
+```ts {1-9|3-8|4-7}
+// 1st: Intercept tool calls
+export default function (pi: ExtensionAPI) {
+  pi.on("tool_call", async (event, ctx) => {
+    if (event.input.command?.includes("rm -rf")) {
+      const ok = await ctx.ui.confirm("Dangerous!", "Allow?");
+      if (!ok) return { block: true };
     }
-  }
+  });
 }
 ```
 
-```ts
-// step 3
-export default {
-  data: () => ({
-    author: {
-      name: 'John Doe',
-      books: [
-        'Vue 2 - Advanced Guide',
-        'Vue 3 - Basic Guide',
-        'Vue 4 - The Mystery'
-      ]
+```ts {10-21|all}
+// 1st: Intercept tool calls
+export default function (pi: ExtensionAPI) {
+  pi.on("tool_call", async (event, ctx) => {
+    if (event.input.command?.includes("rm -rf")) {
+      const ok = await ctx.ui.confirm("Dangerous!", "Allow?");
+      if (!ok) return { block: true };
     }
-  })
-}
-```
+  });
 
-Non-code blocks are ignored.
-
-```vue
-<!-- step 4 -->
-<script setup>
-const author = {
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
+  // 2nd: Register custom tools
+  // NEW: The LLM sees this as a first-class tool
+  pi.registerTool({
+    name: "deploy",
+    description: "Deploy to staging",
+    parameters: Type.Object({ env: Type.String() }),
+    async execute(_id, params) {
+      return {
+        content: [{ type: "text", text: `Deployed to ${params.env}!` }],
+      };
+    },
+  });
 }
-</script>
 ```
 ````
 
----
-
-# Components
-
-<div grid="~ cols-2 gap-4">
-<div>
-
-You can use Vue components directly inside your slides.
-
-We have provided a few built-in components like `<Tweet/>`, `<BlueSky/>`, and `<Youtube/>` that you can use directly. And adding your custom components is also super easy.
-
-```html
-<Counter :count="10" />
-```
-
-<!-- ./components/Counter.vue -->
-<Counter :count="10" m="t-4" />
-
-Check out [the guides](https://sli.dev/builtin/components.html) for more.
-
-</div>
-<div>
-
-```html
-<Tweet id="1390115482657726468" />
-```
-
-<Tweet id="1390115482657726468" scale="0.65" />
-
-</div>
+<div class="mt-4 text-center text-sm italic opacity-70">
+"This is how Pi stays small — you add what you need in 20 lines of TypeScript"
 </div>
 
 <!--
-Presenter note with **bold**, *italic*, and ~~striked~~ text.
+Presenter notes:
+"Extensions are the next rung: TypeScript modules that run with full system access. They can do two powerful things."
 
-Also, HTML elements are valid:
-<div class="flex w-full">
-  <span style="flex-grow: 1;">Left content</span>
-  <span>Right content</span>
-</div>
+"First, they can intercept and control tool calls. Want to block `rm -rf`? Auto-commit after every edit? Add a safety check before deployments? Hook into the `tool_call` event and you decide what happens."
+
+"Second, they can register custom tools that the LLM can call: `deploy`, `search`, `translate` — whatever your workflow needs."
+
+"Notice the pattern: Pi's core stays small, and extra power is an explicit choice. Once a skill or extension becomes useful beyond one person, you package it."
 -->
 
 ---
-class: px-20
----
-
-# Themes
-
-Slidev comes with powerful theming support. Themes can provide styles, layouts, components, or even configurations for tools. Switching between themes by just **one edit** in your frontmatter:
-
-<div grid="~ cols-2 gap-2" m="t-2">
 
 ```yaml
----
-theme: default
----
+layout: default
+transition: slide-up
 ```
+
+# Packages — Bundle & Share
+
+<h3 class="mb-4">Install & Share</h3>
+<div class="font-mono text-sm">
+<div>$ pi install npm:@company/pi-tools</div>
+<div>$ pi install git:github.com/your-org/agent-config</div>
+</div>
+
+<div class="mt-6">
+
+```json {3-7}
+{
+  "name": "my-team-tools",
+  "pi": {
+    "extensions": ["./extensions"],
+    "skills": ["./skills"],
+    "prompts": ["./prompts"]
+  }
+}
+```
+
+</div>
+
+<div class="mt-4 text-center text-sm italic">
+From "my personal agent" → "our team's agent"
+</div>
+
+<!--
+Presenter notes:
+"Once you've built skills and extensions, you can bundle them into a **Pi Package** and share via npm or git."
+
+"Your team runs `pi install` and everyone gets the same tools, the same skills, and the same configuration. Project-level packages go in `.pi/settings.json` and can be committed to the repo."
+
+"This is how you go from 'my personal agent' to 'our team's agent.'"
+
+"Providers fit the same philosophy: Anthropic, OpenAI, Google, local models via Ollama, even custom providers. Your workflow should not be locked to one model."
+
+"And the same agent does not have to live only in the terminal. Pi can also be embedded."
+-->
+
+---
 
 ```yaml
----
-theme: seriph
----
+layout: default
+transition: fade-out
 ```
 
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-default/01.png?raw=true" alt="">
+# Embed Pi Anywhere
 
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-seriph/01.png?raw=true" alt="">
-
+<div class="grid grid-cols-3 gap-8 mt-8">
+<div class="p-6 rounded border text-center">
+<div class="text-3xl mb-3">📦</div>
+<div class="font-bold mb-1">SDK</div>
+<div class="font-mono text-xs">import { createAgentSession }</div>
+<div class="text-xs opacity-60 mt-2">Same process · TypeScript</div>
 </div>
 
-Read more about [How to use a theme](https://sli.dev/guide/theme-addon#use-theme) and
-check out the [Awesome Themes Gallery](https://sli.dev/resources/theme-gallery).
-
----
-
-# Clicks Animations
-
-You can add `v-click` to elements to add a click animation.
-
-<div v-click>
-
-This shows up when you press <kbd>space</kbd> or <kbd>right</kbd>, or click outside the slide on the right.
-
-```html
-<div v-click>This shows up when you trigger a click animation.</div>
-```
-
+<div class="p-6 rounded border text-center">
+<div class="text-3xl mb-3">🔌</div>
+<div class="font-bold mb-1">RPC</div>
+<div class="font-mono text-xs">pi --mode rpc</div>
+<div class="text-xs opacity-60 mt-2">Subprocess · Any language</div>
 </div>
 
-<p v-click>
-You can also add modifiers to change the animation:
-</p>
-
-<div class="grid gap-3 mt-4 text-sm" style="grid-template-columns: repeat(3, 1fr) 1.5fr 1fr">
-  <div v-after.up class="p-3 rounded border border-primary/20 bg-primary/10">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.up</div>
-    <div>Slide from bottom</div>
-  </div>
-  <div v-click.fade-in class="p-3 rounded border border-primary/30 bg-primary/15">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.fade-in</div>
-    <div>Fade in</div>
-  </div>
-  <div v-click.fade class="p-3 rounded border border-primary/40 bg-primary/20">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.fade</div>
-    <div>Dim (0.5 opacity)</div>
-  </div>
-  <div v-click.fade.right.scale class="p-3 rounded border border-primary/50 bg-primary/25">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.fade.right.scale</div>
-    <div>Composed</div>
-  </div>
-  <div v-click.none class="p-3 rounded border border-primary/60 bg-primary/30">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.none</div>
-    <div>No transition</div>
-  </div>
+<div class="p-6 rounded border text-center">
+<div class="text-3xl mb-3">💻</div>
+<div class="font-bold mb-1">CLI</div>
+<div class="font-mono text-xs">pi</div>
+<div class="text-xs opacity-60 mt-2">Terminal · Interactive</div>
+</div>
 </div>
 
-<v-click>
-
-The <span v-mark.red="7"><code>v-mark</code> directive</span>
-also allows you to add
-<span v-mark.circle.orange="8">inline marks</span>
-, powered by [Rough Notation](https://roughnotation.com/):
-
-```html
-<span v-mark.underline.orange>inline markers</span>
-```
-
-</v-click>
-
-<div v-click mt-12>
-
-[Learn more](https://sli.dev/guide/animations#click-animation)
-
-</div>
-
----
-
-# Motions
-
-Motion animations are powered by [@vueuse/motion](https://motion.vueuse.org/), triggered by `v-motion` directive.
-
-```html
 <div
+  v-click
   v-motion
-  :initial="{ x: -80 }"
-  :enter="{ x: 0 }"
-  :click-3="{ x: 80 }"
-  :leave="{ x: 1000 }"
+  :initial="{ y: 30, opacity: 0 }"
+  :enter="{ y: 0, opacity: 1 }"
+  class="mt-8"
 >
-  Slidev
-</div>
+
+```ts
+import {
+  createAgentSession,
+  SessionManager,
+} from "@earendil-works/pi-coding-agent";
+
+const { session } = await createAgentSession({
+  sessionManager: SessionManager.inMemory(),
+});
+await session.prompt("What files are in the current directory?");
 ```
 
-<div class="w-60 relative">
-  <div class="relative w-40 h-40">
-    <img
-      v-motion
-      :initial="{ x: 800, y: -100, scale: 1.5, rotate: -50 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-square.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ y: 500, x: -100, scale: 2 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-circle.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ x: 600, y: 400, scale: 2, rotate: 100 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-triangle.png"
-      alt=""
-    />
+</div>
+
+<!--
+Presenter notes:
+"Pi has a full SDK. Five lines of TypeScript and you have an agent running in your own app."
+
+"Need something language-agnostic? RPC mode gives you a JSON protocol over stdin/stdout. Python, Go, Rust — anything that can spawn a process can drive Pi."
+
+"Same agent. Same tools. Same skills and extensions. Just a different interface."
+
+"At this point, the pattern should be clear: small core, optional layers, portable interface. So now the comparison becomes simple."
+-->
+
+---
+
+```yaml
+layout: default
+transition: slide-up
+```
+
+# The Comparison
+
+<table class="w-full text-sm mt-6">
+<thead>
+<tr>
+<th></th>
+<th class="text-gray-400">Typical Agent</th>
+<th class="text-primary">Pi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Philosophy</td>
+<td>Batteries included</td>
+<td>Blank canvas</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>20+ built-in</td>
+<td>4 core, add your own</td>
+</tr>
+<tr>
+<td>Extensibility</td>
+<td>MCP, plugins</td>
+<td>Skills, Extensions, Packages</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>1–2</td>
+<td>30+</td>
+</tr>
+<tr>
+<td>Permission</td>
+<td>Built-in popups</td>
+<td>Opt-in via extensions</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Limited</td>
+<td>Full SDK + RPC</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>Linear chat</td>
+<td>Tree with branching</td>
+</tr>
+</tbody>
+</table>
+
+<div class="mt-6 text-center font-bold text-xl">
+"A smaller core makes a more powerful agent,<br />because <em>you</em> decide what power means."
+</div>
+
+<!--
+Presenter notes:
+"I'm not here to tell you other agents are bad. They're great — especially if their built-in workflow matches yours."
+
+"Pi is for when you want defaults you can replace: your model, your tools, your guardrails, your team setup, or even your own product integration."
+
+"This is the thesis we've been building toward: **a smaller core makes a more powerful agent**, because _you_ decide what power means."
+
+"Let's compress that into three things to remember."
+-->
+
+---
+
+```yaml
+layout: center
+transition: slide-up
+class: text-center
+```
+
+# Three Things to Remember
+
+<div class="text-left max-w-xl mx-auto">
+  <div
+    v-click
+    v-motion
+    :initial="{ x: -50, opacity: 0 }"
+    :enter="{ x: 0, opacity: 1 }"
+    class="mb-8"
+  >
+    <div class="text-6xl font-bold text-primary opacity-30">1</div>
+    <div class="text-xl font-bold">Pi starts with 4 tools</div>
+    <div class="text-sm opacity-60">
+      And that's a feature, not a limitation
+    </div>
   </div>
 
   <div
-    class="text-5xl absolute top-14 left-40 text-[#2B90B6] -z-1"
+    v-click
     v-motion
-    :initial="{ x: -80, opacity: 0}"
-    :enter="{ x: 0, opacity: 1, transition: { delay: 2000, duration: 1000 } }">
-    Slidev
+    :initial="{ x: -50, opacity: 0 }"
+    :enter="{ x: 0, opacity: 1, transition: { delay: 100 } }"
+    class="mb-8"
+  >
+    <div class="text-6xl font-bold text-primary opacity-30">2</div>
+    <div class="text-xl font-bold">Skills → Extensions → Packages</div>
+    <div class="text-sm opacity-60">From personal to team-scale</div>
   </div>
-</div>
 
-<!-- vue script setup scripts can be directly used in markdown, and will only affects current page -->
-<script setup lang="ts">
-const final = {
-  x: 0,
-  y: 0,
-  rotate: 0,
-  scale: 1,
-  transition: {
-    type: 'spring',
-    damping: 10,
-    stiffness: 20,
-    mass: 2
-  }
-}
-</script>
-
-<div
-  v-motion
-  :initial="{ x:35, y: 30, opacity: 0}"
-  :enter="{ y: 0, opacity: 1, transition: { delay: 3500 } }">
-
-[Learn more](https://sli.dev/guide/animations.html#motion)
-
-</div>
-
----
-
-# $\LaTeX$
-
-$\LaTeX$ is supported out-of-box. Powered by [$\KaTeX$](https://katex.org/).
-
-<div h-3 />
-
-Inline $\sqrt{3x-1}+(1+x)^2$
-
-Block
-$$ {1|3|all}
-\begin{aligned}
-\nabla \cdot \vec{E} &= \frac{\rho}{\varepsilon_0} \\
-\nabla \cdot \vec{B} &= 0 \\
-\nabla \times \vec{E} &= -\frac{\partial\vec{B}}{\partial t} \\
-\nabla \times \vec{B} &= \mu_0\vec{J} + \mu_0\varepsilon_0\frac{\partial\vec{E}}{\partial t}
-\end{aligned}
-$$
-
-[Learn more](https://sli.dev/features/latex)
-
----
-
-# Diagrams
-
-You can create diagrams / graphs from textual descriptions, directly in your Markdown.
-
-<div class="grid grid-cols-4 gap-5 pt-4 -mb-6">
-
-```mermaid {scale: 0.5, alt: 'A simple sequence diagram'}
-sequenceDiagram
-    Alice->John: Hello John, how are you?
-    Note over Alice,John: A typical interaction
-```
-
-```mermaid {theme: 'neutral', scale: 0.8}
-graph TD
-B[Text] --> C{Decision}
-C -->|One| D[Result 1]
-C -->|Two| E[Result 2]
-```
-
-```mermaid
-mindmap
-  root((mindmap))
-    Origins
-      Long history
-      ::icon(fa fa-book)
-      Popularisation
-        British popular psychology author Tony Buzan
-    Research
-      On effectiveness<br/>and features
-      On Automatic creation
-        Uses
-            Creative techniques
-            Strategic planning
-            Argument mapping
-    Tools
-      Pen and paper
-      Mermaid
-```
-
-```plantuml {scale: 0.7}
-@startuml
-
-package "Some Group" {
-  HTTP - [First Component]
-  [Another Component]
-}
-
-node "Other Groups" {
-  FTP - [Second Component]
-  [First Component] --> FTP
-}
-
-cloud {
-  [Example 1]
-}
-
-database "MySql" {
-  folder "This is my folder" {
-    [Folder 3]
-  }
-  frame "Foo" {
-    [Frame 4]
-  }
-}
-
-[Another Component] --> [Example 1]
-[Example 1] --> [Folder 3]
-[Folder 3] --> [Frame 4]
-
-@enduml
-```
-
-</div>
-
-Learn more: [Mermaid Diagrams](https://sli.dev/features/mermaid) and [PlantUML Diagrams](https://sli.dev/features/plantuml)
-
----
-foo: bar
-dragPos:
-  square: 691,32,167,_,-16
----
-
-# Draggable Elements
-
-Double-click on the draggable elements to edit their positions.
-
-<br>
-
-###### Directive Usage
-
-```md
-<img v-drag="'square'" src="https://sli.dev/logo.png">
-```
-
-<br>
-
-###### Component Usage
-
-```md
-<v-drag text-3xl>
-  <div class="i-carbon:arrow-up" />
-  Use the `v-drag` component to have a draggable container!
-</v-drag>
-```
-
-<v-drag pos="663,206,261,_,-15">
-  <div text-center text-3xl border border-main rounded>
-    Double-click me!
+  <div
+    v-click
+    v-motion
+    :initial="{ x: -50, opacity: 0 }"
+    :enter="{ x: 0, opacity: 1, transition: { delay: 100 } }"
+    class="mb-8"
+  >
+    <div class="text-6xl font-bold text-primary opacity-30">3</div>
+    <div class="text-xl font-bold">Your agent, your way</div>
+    <div class="text-sm opacity-60">
+      30+ providers, full SDK, tree-based sessions
+    </div>
   </div>
-</v-drag>
 
-<img v-drag="'square'" src="https://sli.dev/logo.png">
+</div>
 
-###### Draggable Arrow
+<!--
+Presenter notes:
+"Three things I want you to take away — and they map exactly to the story we just walked through:"
 
-```md
-<v-drag-arrow two-way />
-```
+"**One:** Pi starts with just 4 tools. Not because it's limited — because that minimalism _is_ the architecture. Everything else is opt-in."
 
-<v-drag-arrow pos="67,452,253,46" two-way op70 />
+"**Two:** The extensibility ladder goes from Skills — reusable instructions — to Extensions — full TypeScript power — to Packages — shareable bundles for your team."
 
----
-src: ./pages/imported-slides.md
-hide: false
----
+"**Three:** Pi is _yours_. Your model, your tools, your workflow, your UI if you want. It's not an agent that tolerates customization. It's an agent _designed_ to be customized."
 
----
-
-# Monaco Editor
-
-Slidev provides built-in Monaco Editor support.
-
-Add `{monaco}` to the code block to turn it into an editor:
-
-```ts {monaco}
-import { ref } from 'vue'
-import { emptyArray } from './external'
-
-const arr = ref(emptyArray(10))
-```
-
-Use `{monaco-run}` to create an editor that can execute the code directly in the slide:
-
-```ts {monaco-run}
-import { version } from 'vue'
-import { emptyArray, sayHello } from './external'
-
-sayHello()
-console.log(`vue ${version}`)
-console.log(emptyArray<number>(10).reduce(fib => [...fib, fib.at(-1)! + fib.at(-2)!], [1, 1]))
-```
+"Now let's prove the flow with a live demo."
+-->
 
 ---
+
+```yaml
 layout: center
+transition: fade
 class: text-center
+```
+
+<div v-motion :initial="{ scale: 0.9, opacity: 0 }" :enter="{ scale: 1, opacity: 1, transition: { duration: 500 } }" class="text-5xl font-bold">
+⚡ Live Demo
+</div>
+
+<!--
+Presenter notes:
+Demo flow follows the same arc as the talk:
+1. Start Pi — show the TUI briefly (10s)
+2. Core primitives — ask Pi to read, bash, edit, or write something small (30s)
+3. Recoverable context — fork a conversation, show /tree (1 min)
+4. Reusable context — use your Slidev skill (1 min)
+5. Explicit extra power — show a custom tool or permission gate extension (1 min)
+6. Portable choice — switch providers with Ctrl+P (30s)
+7. Wrap-up — back to slides for Q&A (10s)
+-->
+
 ---
 
-# Learn More
+```yaml
+layout: center
+transition: fade-out
+class: text-center
+```
 
-[Documentation](https://sli.dev) · [GitHub](https://github.com/slidevjs/slidev) · [Showcases](https://sli.dev/resources/showcases)
+# Questions?
 
-<PoweredBySlidev mt-10 />
+<div class="space-y-3 text-lg mt-12">
+<div>🌐 pi.dev</div>
+<div>📦 github.com/earendil-works/pi</div>
+<div>💬 agentskills.io</div>
+</div>
+
+<!--
+Presenter notes:
+Anticipated questions:
+- "How is Pi different from Claude Code / Copilot / Cursor?" → Philosophy: minimal core + you add what you need
+- "Can I use it with model X?" → 30+ providers, custom provider support, local models via Ollama
+- "Is it production-ready?" → Open source, active development, SDK/RPC for production
+- "How do MCP servers compare to extensions?" → Extensions are more powerful — intercept events, manage state, add UI
+- "What about safety / permissions?" → Opt-in via extensions. You decide the guardrails.
+- "How much does it cost?" → Pi is open source. You pay for your LLM API usage.
+-->
