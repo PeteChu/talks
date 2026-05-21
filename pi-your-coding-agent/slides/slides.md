@@ -139,44 +139,6 @@ Presenter notes:
 ---
 
 ```yaml
-layout: default
-transition: slide-up
-```
-
-# The Agent Loop
-
-<div class="text-center mt-8 text-lg">
-<div>🧑 You type a prompt</div>
-<v-click>
-  <div class="text-2xl py-1">↓</div>
-  <div>🧠 LLM reasons about what to do</div>
-</v-click>
-<v-click>
-  <div class="text-2xl py-1">↓</div>
-  <div>🔧 Agent calls tools</div>
-</v-click>
-<v-click>
-  <div class="text-2xl py-1">↓</div>
-  <div>🧠 LLM sees results, reasons again</div>
-</v-click>
-<v-click>
-  <div class="text-2xl py-1">↓</div>
-  <div class="font-bold text-primary">🔄 repeats until done</div>
-</v-click>
-</div>
-
-<!--
-Presenter notes:
-"A coding agent is an LLM connected to tools in a loop. You describe what you want, the model figures out which tools to call, sees the results, and keeps going until the job is done."
-
-"The key insight: **the model decides which tools to use and when**. You're not pressing buttons — you're having a conversation."
-
-"So the product question becomes: what is the smallest, clearest action surface we can give the model without boxing you in?"
--->
-
----
-
-```yaml
 layout: statement
 transition: fade-out
 class: text-center
